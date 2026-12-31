@@ -170,7 +170,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
     <h2 class="split">About</h2>
     <div class="stmt">
       <p class="state">For over 20 years I have mastered techniques that shed light on biological processes — <strong>imprinting</strong>, <strong>viral protein interactions</strong>, <strong>epigenetics</strong> and <strong>early cancer detection</strong></p>
-      <p class="state">Today I manage a ~30-person lab at Cold Spring Harbor Laboratory while growing my bioinformatics work in Python and Bash on HPC clusters, taking my career further into computation</p>
+      <p class="state">Today I manage a ~30-person lab at Cold Spring Harbor Laboratory while growing my bioinformatics work in Python on HPC clusters, taking my career further into computation</p>
     </div>
   </div>
   <div class="stats" id="stats"></div>
@@ -187,8 +187,6 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .art .plunger{animation:press 2.4s infinite;transform-box:fill-box}
 .art .drop{animation:drip 2.4s infinite;transform-box:fill-box;transform-origin:50% 0}
 .art .ripple{animation:ripple 2.4s infinite;transform-box:fill-box;transform-origin:50% 50%;opacity:0}
-.art .wells circle{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.22);transition:fill .5s}
-.art .wells circle.lit{fill:var(--om);stroke:var(--ob)}
 @keyframes press{0%,22%{transform:none}35%,55%{transform:translateY(5px)}72%,100%{transform:none}}
 @keyframes drip{0%,24%{transform:scale(0);opacity:1}44%{transform:scale(1);opacity:1}58%{transform:translateY(17px) scale(.9);opacity:1}60%,100%{transform:translateY(17px) scale(.9);opacity:0}}
 @keyframes ripple{0%,58%{transform:scale(.2);opacity:0}62%{opacity:.9}86%,100%{transform:scale(1.7);opacity:0}}
@@ -487,6 +485,20 @@ nav.light .links a.on:not(:hover){color:var(--or)}
 .art{border-radius:18px;background:#000}
 .skc h3.pill{font-size:17px;font-weight:600;letter-spacing:-.02em;padding:8px 16px}
 .skc small{font-size:14px}
+.skc[data-k="B"] .art svg.pipsvg{position:absolute;left:17%;top:8px;bottom:8px;height:calc(100% - 16px);width:auto;transform:translateX(-50%)}
+.skc[data-k="B"] .art canvas.gfpfx{position:absolute;inset:0;width:100%;height:100%}   /* pipette, vector and protein spread evenly across the band */
+.ops{position:absolute;top:12px;bottom:12px;left:50%;width:min(340px,86%);transform:translateX(-50%);display:flex;flex-direction:column;justify-content:center;gap:7px;font:500 13px/1.2 var(--text)}
+.ophead{display:flex;justify-content:space-between;color:#86868b;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.ophead b{color:var(--ob);font-weight:600}
+.oprow{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.55);transition:color .5s}
+.oprow .box{flex:none;width:16px;height:16px;border-radius:5px;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:background .35s,border-color .35s}
+.oprow svg{width:12px;height:12px;fill:none;stroke:#000;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .45s .1s}
+.oprow.done{color:#f5f5f7}.oprow.done .box{background:var(--ob);border-color:var(--ob)}.oprow.done svg{stroke-dashoffset:0}
+.skc .art{margin:0 -30px 18px;border-radius:0}   /* the picture runs edge to edge across the card */
+.skc small{color:var(--ink);font-size:15px;font-weight:500;letter-spacing:-.01em;margin-bottom:16px}   /* a one-line description instead of a count */
+.skc .chip{background:var(--card);border:1px solid var(--line);display:inline-flex;align-items:center;gap:7px}
+.skc .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--om);flex:none}
+#skills{padding-top:clamp(56px,6vw,96px);padding-bottom:clamp(56px,6vw,96px)}
 .chip{background:var(--soft);border:0;font-size:14px;padding:6px 12px}
 /* experience: white page, quiet type, orange kept for the timeline */
 #experience{background:var(--bg)}
@@ -609,11 +621,13 @@ footer{font-size:12px}
     ['10','institutions in the US and France','CSHL, MSKCC, Rockefeller and Oregon State University; CNRS, INRA, EMBL, CEA, CIRAD and Ipsogen'],
   ];
 
+  // bench, sequencer, terminal, then cloning: the order of the sentence above the cards
+  const SKDESC = { B: 'From the cloned insert to the purified protein', S: 'From library prep to the MiSeq run', C: 'Pipelines from raw reads to answers', L: 'Running the lab and the people in it' };
   const skills = [
-    ['C','Computation &amp; lab ops',['Python','Bash','HPC · Slurm','HTML','Lab management','Safety officer','Training &amp; mentoring']],
-    ['B','Wet lab',['Molecular biology','Biochemistry','Epigenetics','qPCR','Split-GFP assays','Directed evolution']],
-    ['S','Sequencing',['Illumina MiSeq','NGS library prep','ATAC-seq','RNA-seq','ChIP-seq','CUT&amp;RUN']],
-    ['P','Cloning &amp; proteins',['Molecular cloning','Protein expression &amp; purification','Baculovirus / Sf21','MultiBac','ÄKTA systems']],
+    ['B','Wet lab',['Molecular biology','Protein expression &amp; purification']],
+    ['S','Sequencing',['NGS library prep','Illumina MiSeq Legacy &amp; i100']],
+    ['C','Computation',['Python','Bash','HPC · Slurm','HTML']],
+    ['L','Lab ops',['Lab management','Safety officer','Training &amp; mentoring']],
   ];
 
   const jobs = [
@@ -676,7 +690,7 @@ footer{font-size:12px}
   $('stats').innerHTML = figs.map(([n,l,d],i)=>`<div class="stat" data-r style="--d:${i*.1}s"><b data-count>${n}</b><strong>${l}</strong><p>${d}</p></div>`).join('');
 
   // skills
-  $('sk').innerHTML = skills.map(([k,t,list],i)=>`<div class="skc" data-k="${k}" data-r style="--d:${i*.12}s"><div class="top"><h3 class="pill">${t}</h3></div><div class="art"></div><small>${list.length} skills</small><div class="chips">${list.map((s,j)=>`<span class="chip" style="--i:${j}">${s}</span>`).join('')}</div></div>`).join('');
+  $('sk').innerHTML = skills.map(([k,t,list],i)=>`<div class="skc" data-k="${k}" data-r style="--d:${i*.12}s"><div class="top"><h3 class="pill">${t}</h3></div><div class="art"></div><small>${SKDESC[k]}</small><div class="chips">${list.map((s,j)=>`<span class="chip" style="--i:${j}">${s}</span>`).join('')}</div></div>`).join('');
 
   // marquee rows
   const allSkills = skills.flatMap(s => s[2]);
@@ -1425,48 +1439,17 @@ footer{font-size:12px}
   }
 
   // ---------------- 3: skills card art ----------------
-  const art = k => document.querySelector(`.skc[data-k="${k}"] .art`), arts = [art('B'), art('S'), art('C'), art('P')];
-  // wet lab: a pipette dispenses a drop into a tube; a plate fills well by well
-  arts[0].innerHTML = `<svg viewBox="0 0 300 132" role="img" aria-label="Pipette dispensing a drop into a tube next to a plate of wells">
-    <g class="pipset"><g class="pip">
-      <rect class="plunger" x="85" y="2" width="16" height="9" rx="3" style="fill:var(--om)"/>
-      <rect x="90" y="10" width="6" height="8" fill="#cfc6bf"/>
-      <rect x="80" y="17" width="26" height="42" rx="9" fill="#f4ede7"/>
-      <rect x="80" y="31" width="26" height="7" style="fill:var(--om)"/>
-      <path d="M84 58h18l-3 11h-12z" fill="#bdb3ab"/>
-      <path d="M87 69h12l-5 27h-2z" fill="rgba(255,255,255,.22)" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
-      <circle class="drop" cx="93" cy="99" r="3.6" style="fill:var(--om)"/>
-    </g>
-    <path d="M77 101h32v17a16 12 0 0 1-32 0z" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
-    <path d="M78.5 116h29v2a14.5 10.5 0 0 1-29 0z" style="fill:var(--om)" opacity=".85"/>
-    <ellipse class="ripple" cx="93" cy="116" rx="9" ry="2" fill="none" style="stroke:var(--op)" stroke-width="1.2"/></g>
-    <g class="wells" transform="translate(150 22)">${Array.from({ length: 24 }, (_, i) => `<circle cx="${(i % 6) * 22 + 11}" cy="${Math.floor(i / 6) * 24 + 11}" r="8"/>`).join('')}</g>
-  </svg>`;
-  {
-    {   // spread the pipette and the plate evenly across the panel: equal space left, between and right
-      const svg = arts[0].querySelector('svg'), pset = svg.querySelector('.pipset'), wg = svg.querySelector('.wells');
-      const lay = () => {
-        const W = Math.max(300, 132 * arts[0].clientWidth / Math.max(1, arts[0].clientHeight)), gap = (W - 32 - 126) / 3;
-        svg.setAttribute('viewBox', `0 0 ${W.toFixed(1)} 132`);
-        pset.setAttribute('transform', `translate(${(gap - 77).toFixed(1)} 0)`);
-        wg.setAttribute('transform', `translate(${(gap * 2 + 32 - 3).toFixed(1)} 22)`);
-      };
-      lay(); addEventListener('resize', lay);
-    }
-    const wells = [...arts[0].querySelectorAll('.wells circle')]; let n = 0;
-    arts[0].querySelector('.drop').addEventListener('animationiteration', () => {
-      if (n >= wells.length) { wells.forEach(w => w.classList.remove('lit')); n = 0; } else wells[n++].classList.add('lit');
-    });
-  }
+  const art = k => document.querySelector(`.skc[data-k="${k}"] .art`), arts = [art('B'), art('S'), art('C'), art('L')];
   // sequencing: a flowcell imaged cycle by cycle; clusters flash in the four base colours
   arts[1].innerHTML = '<canvas aria-label="Flowcell with clusters flashing in four colours as it is imaged" role="img"></canvas>';
   {
     const cv = arts[1].firstChild, x = cv.getContext('2d'), host = watch(arts[1]);
-    const BASES = ['#2ee66e', '#328cff', '#ffd628', '#ff3c3c'];
+    let BASES = ['#5eead4', '#14b8a6', '#5eead4', '#ffffff'];   // theme colour in two shades, plus white as the one accent
     const glowOf = col => { const c = document.createElement('canvas'); c.width = c.height = 24; const g = c.getContext('2d'), r = g.createRadialGradient(12, 12, 0, 12, 12, 12); r.addColorStop(0, '#fff'); r.addColorStop(.25, col); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 24, 24); return c; };
-    const sprites = BASES.map(glowOf);
+    let sprites = BASES.map(glowOf);
+    AC.tints.push(() => { BASES = [AC.css('ob', 1), AC.css('om', 1), AC.css('ob', 1), '#ffffff']; sprites = BASES.map(glowOf); });
     let clusters = [], lastW = 0;
-    const seed = (w, h) => { clusters = []; for (let l = 0; l < 4; l++) for (let i = 0; i < Math.round(w / 9); i++) clusters.push({ x: 28 + Math.random() * (w - 56), y: 26 + l * ((h - 52) / 4) + 4 + Math.random() * ((h - 52) / 4 - 8), b: 0, s: .6 + Math.random() * .8, per: 2.2 + Math.random() * 3.8, ph: Math.random() * 6 }); };
+    const seed = (w, h) => { clusters = []; for (let l = 0; l < 4; l++) for (let i = 0; i < Math.round(w / 17); i++) clusters.push({ x: 28 + Math.random() * (w - 56), y: 26 + l * ((h - 52) / 4) + 4 + Math.random() * ((h - 52) / 4 - 8), b: 0, s: .6 + Math.random() * .8, per: 2.2 + Math.random() * 3.8, ph: Math.random() * 6 }); };
     loops.push(t => {
       if (!onScreen(host)) return;
       const [w, h] = fitCanvas(cv, x); if (w !== lastW) { seed(w, h); lastW = w; }
@@ -1488,20 +1471,31 @@ footer{font-size:12px}
   }
   // cloning & proteins: an insert is ligated into a plasmid, the protein it encodes comes out, coils,
   // then folds into GFP's eleven-strand beta barrel and fluoresces in the site's accent colour
-  arts[3].innerHTML = '<canvas aria-label="A gene insert ligated into a circular plasmid; the expressed protein chain folds into a glowing GFP barrel" role="img"></canvas>';
+  // wet lab: an insert is ligated into a vector, then the protein it encodes comes out and folds into GFP
+  arts[0].innerHTML = `<svg class="pipsvg" viewBox="72 0 42 132" aria-hidden="true">
+      <g class="pip"><rect class="plunger" x="85" y="2" width="16" height="9" rx="3" style="fill:var(--om)"/>
+      <rect x="90" y="10" width="6" height="8" fill="#cfc6bf"/><rect x="80" y="17" width="26" height="42" rx="9" fill="#f4ede7"/>
+      <rect x="80" y="31" width="26" height="7" style="fill:var(--om)"/><path d="M84 58h18l-3 11h-12z" fill="#bdb3ab"/>
+      <path d="M87 69h12l-5 27h-2z" fill="rgba(255,255,255,.22)" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+      <circle class="drop" cx="93" cy="99" r="3.6" style="fill:var(--om)"/></g>
+      <path d="M77 101h32v17a16 12 0 0 1-32 0z" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+      <path d="M78.5 116h29v2a14.5 10.5 0 0 1-29 0z" style="fill:var(--om)" opacity=".85"/>
+      <ellipse class="ripple" cx="93" cy="116" rx="9" ry="2" fill="none" style="stroke:var(--op)" stroke-width="1.2"/></svg><canvas class="gfpfx" aria-label="A pipette fills a tube; a gene insert is ligated into a circular vector; the expressed protein chain coils and folds into a glowing GFP barrel" role="img"></canvas>`;   // pipette on the left, then the cloning scene
   {
-    const cv = arts[3].firstChild, x = cv.getContext('2d'), host = watch(arts[3]);
+    const cv = arts[0].querySelector('canvas.gfpfx'), x = cv.getContext('2d'), host = watch(arts[0]);
     const ez = v => v < .5 ? 4 * v * v * v : 1 - (-2 * v + 2) ** 3 / 2;
     const GFP = [74, 222, 128];                         // (unused: the barrel now takes the accent colour)
     const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
     loops.push(t => {
       if (!onScreen(host)) return;
-      const [w, h] = fitCanvas(cv, x), P = calm ? .86 : (t / 11000) % 1;
-      x.clearRect(0, 0, w, h);
-      const cx = Math.min(w * .24, 110), cy = h / 2 + 4, r = h * .29, gap = .36, top = -Math.PI / 2;
+      const [fw, h] = fitCanvas(cv, x), P = calm ? .86 : (t / 11000) % 1;
+      x.clearRect(0, 0, fw, h);
+      const w = fw; x.save();
+      // three evenly spaced stations across the band: pipette (an SVG laid over this canvas), vector, folded protein
+      const cx = fw * .5, cy = h / 2 + 4, r = Math.min(h * .31, fw * .09), gap = .36, top = -Math.PI / 2;
       const lig = clamp((P - .18) / .05), fade = 1 - clamp((P - .94) / .06);
       x.globalAlpha = fade; x.lineCap = 'round';
-      // plasmid backbone, open at the top until the insert is ligated
+      // vector backbone, open at the top until the insert is ligated
       x.strokeStyle = 'rgba(245,238,232,.55)'; x.lineWidth = 5;
       x.beginPath(); x.arc(cx, cy, r, top + gap * (1 - lig), top - gap * (1 - lig) + Math.PI * 2); x.stroke();
       x.strokeStyle = 'rgba(245,238,232,.28)'; x.lineWidth = 9;            // origin and resistance gene marks
@@ -1512,11 +1506,12 @@ footer{font-size:12px}
       x.strokeStyle = AC.css('om'); x.lineWidth = 7;
       x.beginPath(); x.arc(cx, cy + dy, r, top - gap + .05, top + gap - .05); x.stroke();
       if (lig > 0 && lig < 1) { x.strokeStyle = AC.css('ob', 1 - lig); x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, r + 6 + lig * 14, 0, 7); x.stroke(); }
+      x.globalAlpha = fade; x.lineCap = 'round';
       // expression: beads leave the plasmid and coil into a helix...
       const N = 33, shown = clamp((P - .25) / .23) * N, coil = ez(clamp((P - .36) / .2)), barrel = ez(clamp((P - .56) / .14)), rb = ez(clamp((P - .68) / .08)), glow = clamp((P - .78) / .06);
       const x0 = cx + r + 16, step = (w - 24 - x0) / N;
       // ...then into GFP: 11 strands around a barrel, three residues each, running up and down in turn
-      const bx = x0 + (w - 24 - x0) / 2, bw = Math.min(78, (w - x0) * .42), bh = h * .6, spin = t * .0007;
+      const bx = fw * .83, bw = Math.min(78, fw * .14), bh = h * .6, spin = t * .0007;
       const pts = [];
       for (let i = 0; i < Math.min(N, shown); i++) {
         const ph = i * .78, a = Math.sin(ph) * (8 + 22 * coil), z0 = Math.cos(ph) * coil;
@@ -1583,10 +1578,25 @@ footer{font-size:12px}
         x.globalAlpha = fade * rb; x.fillStyle = ch; x.beginPath(); x.arc(bx, cy, 9, 0, 7); x.fill();
         loopsP.filter(l => l.z > 0).forEach(drawLoop); front.forEach(drawStrand);
       }
-      x.globalAlpha = 1;
+      x.globalAlpha = 1; x.restore();
     });
   }
   // computation: a terminal types Python, Bash and Slurm commands
+  // lab ops: the week's checklist ticks itself off, line by line, then starts over
+  arts[3].innerHTML = `<div class="ops" role="img" aria-label="A lab operations checklist ticking itself off: orders, equipment, safety walk-through, new-hire training">
+      <div class="ophead"><span>This week</span><b class="opct">0/4</b></div>
+      ${['Reagent orders placed', 'Equipment maintenance', 'Safety walk-through', 'New-hire training'].map((t, i) => `<div class="oprow" style="--i:${i}"><i class="box"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></i><span>${t}</span></div>`).join('')}</div>`;
+  {
+    const host = watch(arts[3]), ops = arts[3].querySelector('.ops'), rows = [...ops.querySelectorAll('.oprow')], ct = ops.querySelector('.opct');
+    let last = -1;
+    loops.push(t => {
+      if (!onScreen(host)) return;
+      const P = calm ? .7 : (t / 9000) % 1, n = Math.min(4, Math.floor(P / .16));   // one tick every ~1.4 s, then a pause before it resets
+      if (n === last) return; last = n;
+      rows.forEach((r, i) => r.classList.toggle('done', i < n));
+      ct.textContent = `${n}/4`;
+    });
+  }
   arts[2].innerHTML = '<div class="term" aria-hidden="true"><div class="tbar"><i></i><i></i><i></i></div><pre></pre></div>';
   {
     const pre = arts[2].querySelector('pre'), host = watch(arts[2]);
